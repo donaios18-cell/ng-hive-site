@@ -37,8 +37,17 @@
   var langBtn = $('#langToggle');
   var langList = $('#langList');
 
-  // Сохранённый выбор посетителя, иначе язык браузера, если он у нас есть, иначе английский
+  // Язык из ссылки (?lang=de — так страницу открывают игры)
+  function linkLang() {
+    var m = /[?&]lang=([a-z]{2})(?![a-z])/i.exec(location.search);
+    var code = m ? m[1].toLowerCase() : '';
+    return CODES.indexOf(code) !== -1 ? code : null;
+  }
+
+  // Язык из ссылки, иначе сохранённый выбор посетителя, иначе язык браузера, если он у нас есть, иначе английский
   function detectLang() {
+    var fromLink = linkLang();
+    if (fromLink) return fromLink;
     var saved = null;
     try { saved = localStorage.getItem('nghive-lang'); } catch (e) {}
     if (saved && CODES.indexOf(saved) !== -1) return saved;
@@ -66,6 +75,8 @@
     b.innerHTML = '<span>' + l[1] + '</span><em>' + l[0].toUpperCase() + '</em>';
     b.addEventListener('click', function () {
       applyLang(l[0]);
+      // иначе после обновления страницы язык из ссылки отменил бы этот выбор
+      if (linkLang()) history.replaceState(null, '', location.pathname + location.hash);
       closeLangMenu();
       langBtn.focus();
     });
