@@ -380,6 +380,7 @@ html[data-theme="dark"] .btn-store{background:#fff;color:#111316;border-color:#f
 .road-empty{border-style:dashed;background:transparent}
 .road-link{display:inline-block;margin-top:12px;font-weight:700;color:var(--honey-deep);text-decoration:none}
 .road-link:hover{text-decoration:underline}
+.road-link+.road-link{margin-left:14px}
 
 /* ─────────── FAQ ─────────── */
 .faq-list{display:grid;gap:12px}
