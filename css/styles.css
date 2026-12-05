@@ -238,6 +238,7 @@ html[data-theme="dark"] .btn-store{background:#fff;color:#111316;border-color:#f
 .app-meta span{padding:7px 14px;border-radius:10px;border:1px solid var(--line);font-size:.8rem;
   font-weight:600;color:var(--ink-2);background:var(--bg-2)}
 .app-art{display:grid;place-items:center;perspective:1100px}
+.app-logo{width:min(300px,100%);height:auto;border-radius:22%;box-shadow:0 30px 60px rgba(40,44,52,.28)}
 
 /* макет часов */
 .watch{position:relative;width:190px;height:230px;border-radius:52px;
