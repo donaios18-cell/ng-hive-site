@@ -43,6 +43,8 @@ SITES = {
                  (".gitignore", ".nojekyll", "tools/", "PUBLISH.md")),
     "quillfox": ("quillfox-site", "main", "quillfox", "https://quillfox.nghive.app/",
                  (".gitignore", ".nojekyll", "tools/")),
+    "saybite": ("saybite-site", "main", "saybite", "https://saybite.nghive.app/",
+                (".gitignore", ".nojekyll", "tools/", "README.md")),
 }
 
 
