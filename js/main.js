@@ -39,9 +39,23 @@
 
   // Язык из ссылки (?lang=de — так страницу открывают игры)
   function linkLang() {
-    var m = /[?&]lang=([a-z]{2})(?![a-z])/i.exec(location.search);
-    var code = m ? m[1].toLowerCase() : '';
-    return CODES.indexOf(code) !== -1 ? code : null;
+    var m = /[?&]lang=([a-z]{2}(?:-[a-z]{4})?)(?![a-z-])/i.exec(location.search);
+    return m ? siteCode(m[1]) : null;
+  }
+
+  // Код языка браузера или ссылки → код сайта. Китайский — только традиционный:
+  // zh-Hant, zh-TW, zh-HK, zh-MO; упрощённый (zh-CN, zh-Hans, zh-SG) остаётся без перевода.
+  function siteCode(raw) {
+    var c = String(raw).toLowerCase();
+    if (c.slice(0, 2) === 'zh') {
+      return /^zh(-hant|-tw|-hk|-mo)/.test(c) && CODES.indexOf('zh-Hant') !== -1 ? 'zh-Hant' : null;
+    }
+    c = c.slice(0, 2);
+    return CODES.indexOf(c) !== -1 ? c : null;
+  }
+  function shortName(code) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i][2] || code.toUpperCase();
+    return code.toUpperCase();
   }
 
   // Язык из ссылки, иначе сохранённый выбор посетителя, иначе язык браузера, если он у нас есть, иначе английский
@@ -53,8 +67,8 @@
     if (saved && CODES.indexOf(saved) !== -1) return saved;
     var prefs = navigator.languages || [navigator.language || 'en'];
     for (var i = 0; i < prefs.length; i++) {
-      var code = String(prefs[i]).slice(0, 2).toLowerCase();
-      if (CODES.indexOf(code) !== -1) return code;
+      var code = siteCode(prefs[i]);
+      if (code) return code;
     }
     return 'en';
   }
@@ -72,7 +86,7 @@
     b.type = 'button';
     b.setAttribute('role', 'menuitemradio');
     b.setAttribute('data-lang', l[0]);
-    b.innerHTML = '<span>' + l[1] + '</span><em>' + l[0].toUpperCase() + '</em>';
+    b.innerHTML = '<span>' + l[1] + '</span><em>' + shortName(l[0]) + '</em>';
     b.addEventListener('click', function () {
       applyLang(l[0]);
       // иначе после обновления страницы язык из ссылки отменил бы этот выбор
@@ -96,7 +110,7 @@
     // игры открываются на языке сайта
     $$('a[data-game]').forEach(function (a) { a.href = a.getAttribute('data-game') + '?lang=' + next; });
     document.title = ui(document.body.getAttribute('data-title-key') || 'title');
-    langBtn.textContent = next.toUpperCase();
+    langBtn.textContent = shortName(next);
     langBtn.title = ui('lang');
     $('#brandLogo').title = ui('logo.tip');
     $('#themeToggle').title = ui('theme');

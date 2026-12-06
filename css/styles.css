@@ -565,7 +565,10 @@ html[data-theme="dark"] .foot-brand img{mix-blend-mode:normal;background:#fff}
 .legal{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:clamp(96px,12vw,130px) clamp(16px,4vw,32px) 80px;overflow-wrap:break-word}
 .legal [data-l]{display:none}
 html[lang="en"] .legal [data-l="en"],html[lang="ru"] .legal [data-l="ru"],html[lang="de"] .legal [data-l="de"],
-html[lang="fr"] .legal [data-l="fr"],html[lang="es"] .legal [data-l="es"],html[lang="pt"] .legal [data-l="pt"]{display:block}
+html[lang="fr"] .legal [data-l="fr"],html[lang="es"] .legal [data-l="es"],html[lang="pt"] .legal [data-l="pt"],
+html[lang="it"] .legal [data-l="it"],html[lang="tr"] .legal [data-l="tr"],html[lang="pl"] .legal [data-l="pl"],
+html[lang="zh-Hant"] .legal [data-l="zh-Hant"]{display:block}
+html[lang="zh-Hant"] body,html[lang="zh-Hant"] .hx-text{font-family:'Manrope','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif}
 .legal h1{font-size:clamp(1.7rem,5vw,2.7rem);margin-bottom:12px;hyphens:auto}
 .legal h2{font-size:1.3rem;margin:38px 0 12px}
 .legal p{margin-bottom:14px}

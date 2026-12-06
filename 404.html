@@ -33,7 +33,11 @@
       de: ['Seite nicht gefunden', 'Diese Wabe ist leer', 'Die Seite, die du suchst, gibt es nicht.', 'Zurück zu ' + APP],
       fr: ['Page introuvable', 'Cette alvéole est vide', 'La page que vous cherchez n’existe pas.', 'Retour à ' + APP],
       ru: ['Страница не найдена', 'Эта ячейка пуста', 'Такой страницы нет.', 'На сайт ' + APP],
-      pt: ['Página não encontrada', 'Este alvéolo está vazio', 'A página que você procura não existe.', 'Voltar para ' + APP]
+      pt: ['Página não encontrada', 'Este alvéolo está vazio', 'A página que você procura não existe.', 'Voltar para ' + APP],
+      it: ["Pagina non trovata", "Questa cella è vuota", "La pagina che cerchi non esiste.", "Torna a" + ' ' + APP],
+      tr: ["Sayfa bulunamadı", "Bu petek boş", "Aradığın sayfa mevcut değil.", "NG Hive'a dön"],
+      pl: ["Nie znaleziono strony", "Ta komórka jest pusta", "Strona, której szukasz, nie istnieje.", "Wróć do" + ' ' + APP],
+      "zh-Hant": ["找不到網頁", "這個格子是空的", "你要找的網頁不存在。", "回到" + ' ' + APP]
     };
     var lang = null;
     var m = /^\/(es|de|fr|ru|pt)(\/|$)/.exec(location.pathname);
@@ -44,7 +48,8 @@
     if (!lang) {
       var prefs = navigator.languages || [navigator.language || 'en'];
       for (var i = 0; i < prefs.length && !lang; i++) {
-        var code = String(prefs[i]).slice(0, 2).toLowerCase();
+        var raw = String(prefs[i]).toLowerCase(), code = raw.slice(0, 2);
+        if (code === 'zh') code = /^zh-(hant|tw|hk|mo)/.test(raw) ? 'zh-Hant' : '';
         if (code === 'en' || T[code]) lang = code;
       }
     }
