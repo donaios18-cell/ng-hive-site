@@ -45,6 +45,8 @@ SITES = {
                  (".gitignore", ".nojekyll", "tools/")),
     "saybite": ("saybite-site", "main", "saybite", "https://saybite.nghive.app/",
                 (".gitignore", ".nojekyll", "tools/", "README.md")),
+    "steadfast": ("steadfast-site", "main", "steadfast", "https://steadfast.nghive.app/",
+                  (".gitignore", ".nojekyll", "tools/", "README.md")),
 }
 
 
