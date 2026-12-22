@@ -68,9 +68,9 @@ Cloudflare берёт файлы не из GitHub, а из того, что ем
 правок сначала `git push`, потом выкладка:
 
 ```bash
-python tools/deploy_sites.py nghive        # этот сайт
-python tools/deploy_sites.py all           # все четыре сайта студии
-python tools/deploy_sites.py watch --dry-run   # посмотреть, что уедет
+node tools/deploy_sites.mjs nghive        # этот сайт
+node tools/deploy_sites.mjs all           # все четыре сайта студии
+node tools/deploy_sites.mjs watch --dry-run   # посмотреть, что уедет
 ```
 
 Скрипт всегда берёт свежий коммит из GitHub, а не рабочую папку — сайты
