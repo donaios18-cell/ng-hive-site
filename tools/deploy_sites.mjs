@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const WORK = process.env.NGHIVE_DEPLOY_DIR || 'D:/NeiraWork/deploy';
+const WORK = process.env.NGHIVE_DEPLOY_DIR || path.join(HERE, '..', '.work', 'deploy');
 const REPOS = path.join(WORK, 'repos'), TMP = path.join(WORK, 'tmp');
 
 const DOTS = ['.gitignore', '.nojekyll'];

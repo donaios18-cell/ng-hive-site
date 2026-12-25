@@ -18,3 +18,8 @@ Thumbs.db
 # локальный путь к ключу Cloudflare для tools/deploy_sites.mjs
 /tools/cf-token-path.txt
 /.wrangler/
+
+# рабочие файлы сессий
+/.work/
+/tools/__pycache__/
+/tools/.wrangler/
